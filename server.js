@@ -253,7 +253,8 @@ function tryMatch(sid) {
 
 io.on('connection', (socket) => {
   const sid = socket.id;
-  const ip = socket.handshake.address;
+ const ip = (socket.handshake.headers['x-forwarded-for'] || '').split(',')[0].trim() || socket.handshake.address;
+socket.data.ip = ip;
   if (banned('ip:' + ip) || (ipConns.get(ip) || 0) >= MAX_CONN_PER_IP) {
     socket.emit('notice', '지금은 접속할 수 없어요. 잠시 후 다시 시도해주세요.');
     return socket.disconnect(true);
