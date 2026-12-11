@@ -312,7 +312,7 @@ socket.data.ip = ip;
         set.add(u.token);
         if (set.size >= 3) { // 서로 다른 3명에게 신고되면 24시간 제한
           const oSock = io.sockets.sockets.get(id);
-          ban(['tk:' + o.token, 'ip:' + oSock?.handshake.address], 24 * 3600e3);
+          ban(['tk:' + o.token, 'ip:' + oSock?.data.ip], 24 * 3600e3);
           reporters.delete(o.token);
           oSock?.emit('notice', '신고가 누적되어 24시간 동안 이용이 제한돼요.');
         }
